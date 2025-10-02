@@ -1,0 +1,56 @@
+options:
+  docker: true
+
+definitions:
+  scripts:
+    setCommonEnv: &setCommonEnvScript
+                    export IMAGE_NAME="${ECR_REPO}/${BITBUCKET_REPO_FULL_NAME}" &&
+                    export IMAGE_TAG=$([[ ! -z "${BITBUCKET_TAG}" ]] && echo "${BITBUCKET_TAG}" || echo "${BITBUCKET_BRANCH}-${BITBUCKET_BUILD_NUMBER}") &&
+                    export FULL_IMAGE_NAME="${IMAGE_NAME}:${IMAGE_TAG}" &&
+  steps:
+    - step: &buildDockerStep
+        image: node:22.16-alpine
+        caches:
+          - node
+        script:
+          - apk update && apk add --no-cache aws-cli
+          - export CODEARTIFACT_AUTH_TOKEN=`aws codeartifact get-authorization-token --domain sfc --domain-owner 920373006757 --query authorizationToken --output text`
+          - npm install
+          - *setCommonEnvScript
+          - echo $FULL_IMAGE_NAME
+          - docker build -t $FULL_IMAGE_NAME .
+          - aws ecr get-login-password | docker login --username AWS --password-stdin ${ECR_REPO}
+          - docker push $FULL_IMAGE_NAME
+    - step: &deployStep
+        image: public.ecr.aws/j3f0b8e7/sfc/kubectl-awscli:1.0.0
+        script:
+          - *setCommonEnvScript
+          - aws eks update-kubeconfig --region ap-southeast-1 --name ${CLUSTER_NAME} --kubeconfig ~/.kube/config
+          - kubectl set image deployment/$BITBUCKET_REPO_SLUG $BITBUCKET_REPO_SLUG=${FULL_IMAGE_NAME} -n ${NAMESPACE}
+
+pipelines:
+  branches:
+    dev:
+      - step:
+          <<: *buildDockerStep
+          name: Build dev image
+      - step:
+          <<: *deployStep
+          name: Deploy to dev
+          deployment: dev
+    pilot:
+      - step:
+          <<: *buildDockerStep
+          name: Build pilot image
+      - step:
+          <<: *deployStep
+          name: Deploy to pilot
+          deployment: pilot
+    main:
+      - step:
+          <<: *buildDockerStep
+          name: Build prod image
+      - step:
+          <<: *deployStep
+          name: Deploy to prod
+          deployment: prod
