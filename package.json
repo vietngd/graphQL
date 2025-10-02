@@ -1,8 +1,9 @@
 {
-  "name": "ct-saas-graph",
+  "name": "eatmode-graph",
   "version": "1.0.0",
-  "main": "dist/index.js",
-  "scripts": {
+  "description": "```\r Nodejs 22.16\r ```",
+  "main": "eslint.config.js",
+ "scripts": {
     "dev": "nodemon",
     "start": "node dist/server.js",
     "build": "tsc && tsc-alias",
@@ -10,13 +11,7 @@
     "lint": "eslint . --ext .ts,.tsx"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://bitbucket.org/mfacilities/ct-saas-graph/issues"
-  },
-  "homepage": "https://bitbucket.org/mfacilities/ct-saas-graph#readme",
-  "description": "Source GraphQL API TheSchool",
+
   "dependencies": {
     "@apollo/server": "^4.9.5",
     "apollo-server": "^3.13.0",
@@ -42,5 +37,15 @@
     "tsconfig-paths": "^4.2.0",
     "typescript-eslint": "^8.35.1",
     "tsc-alias": "^1.8.16"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://thanhnc2@bitbucket.org/mfacilities/eatmode-graph.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://bitbucket.org/mfacilities/eatmode-graph/issues"
+  },
+  "homepage": "https://bitbucket.org/mfacilities/eatmode-graph#readme"
 }
