@@ -5,6 +5,15 @@ const envSchema = z.object({
     .enum(["development", "production", "test"])
     .default("development"),
   PORT: z.string().default("4000"),
+  TENANT_SERVICE_ENDPOINT: z
+    .string()
+    .default("https://swagger-dev.nonprod.authenticeducationhub.net"),
+  ONBOARDING_SERVICE_ENDPOINT: z
+    .string()
+    .default("https://swagger-dev.nonprod.authenticeducationhub.net"),
+  FILE_STORAGE_ENDPOINT: z
+    .string()
+    .default("https://swagger-dev.nonprod.authenticeducationhub.net"),
   API_SERVICE_ENDPOINT: z
     .string()
     .default("https://swagger-dev.nonprod.authenticeducationhub.net"),
