@@ -1,6 +1,6 @@
 FROM node:22.11-alpine
 WORKDIR /app
-COPY public ./public
+# COPY public ./public
 COPY .next ./.next
 COPY node_modules ./node_modules
 COPY package.json .
