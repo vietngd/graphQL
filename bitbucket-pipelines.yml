@@ -14,9 +14,9 @@ pipelines:
             - yarn build
           artifacts:
             - node_modules/**
-            - .next/**
             - .env.*
             - package.json
+            - dist
       - step: &build
           name: Build & Push to Artifact Registry
           services:
