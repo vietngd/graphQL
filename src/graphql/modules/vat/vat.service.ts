@@ -8,7 +8,7 @@ import { CreateVatInput, CreateVatOutput, VatDetailOutput } from './vat.type';
 export const createVat = async (
   context: Context,
   input: CreateVatInput
-): Promise<CreateVatOutput | undefined> => {
+): Promise<any | undefined> => {
   try {
     const vatData = {
       ...input,
@@ -25,15 +25,8 @@ export const createVat = async (
 
     return {
       __typename: 'CreateVatOutput',
-      id: res.data?.data?.id || res.data?.id,
-      name: res.data?.data?.name || input.name,
-      rate: res.data?.data?.rate || input.rate,
-      description: res.data?.data?.description || input.description,
-      isDefault: res.data?.data?.isDefault || input.isDefault,
-      note: res.data?.data?.note || input.note,
-      isActive: res.data?.data?.isActive || input.isActive,
-      createdAt: res.data?.data?.createdAt || new Date().toISOString(),
-    } as CreateVatOutput;
+      ...res,
+    };
   } catch (error: any) {
     handleApiError(error, 'Create VAT');
   }

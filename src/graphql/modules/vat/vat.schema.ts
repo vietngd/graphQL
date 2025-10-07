@@ -29,14 +29,14 @@ export const typeDefs = gql`
 
   # Output Types
   type CreateVatOutput {
-    id: Int!
-    name: String!
-    rate: Float!
-    description: String!
-    isDefault: Boolean!
-    note: String!
-    isActive: Boolean!
-    createdAt: String!
+    id: Int
+    name: String
+    rate: Float
+    description: String
+    isDefault: Boolean
+    note: String
+    isActive: Boolean
+    createdAt: String
   }
 
   type VatDetailOutput {
