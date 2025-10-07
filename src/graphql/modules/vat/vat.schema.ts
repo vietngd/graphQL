@@ -27,24 +27,12 @@ export const typeDefs = gql`
     isActive: Boolean!
   }
 
-  # Output Types
-  type CreateVatOutput {
-    id: Int
-    name: String
-    rate: Float
-    description: String
-    isDefault: Boolean
-    note: String
-    isActive: Boolean
-    createdAt: String
-  }
-
   type VatDetailOutput {
     data: Vat
   }
 
   # Response Union Types
-  union CreateVatResponse = CreateVatOutput | ErrorResponse
+  union CreateVatResponse = Vat | ErrorResponse
   union VatDetailResponse = VatDetailOutput | ErrorResponse
 
   # Namespaced queries for vat

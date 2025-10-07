@@ -3,30 +3,26 @@ import ApiClient from '@/utils/apiClient';
 import { Context } from '@/graphql/common/base.type';
 import { env } from '@/config/env';
 import { handleApiError } from '@/utils/errors';
-import { CreateVatInput, CreateVatOutput, VatDetailOutput } from './vat.type';
+import { CreateVatInput, VatDetailOutput } from './vat.type';
 
 export const createVat = async (
   context: Context,
   input: CreateVatInput
 ): Promise<any | undefined> => {
   try {
-    const vatData = {
-      ...input,
-    };
-
     const res = await ApiClient({
       baseURL: env.API_SERVICE_ENDPOINT,
       url: '/restaurant/v1/vat',
       method: 'post',
-      data: vatData,
+      data: input,
     });
 
     logger.info('VAT created:', res.data);
 
     return {
-      __typename: 'CreateVatOutput',
-      ...res,
-    };
+      __typename: 'Vat',
+      ...res.data.data,
+    } as any;
   } catch (error: any) {
     handleApiError(error, 'Create VAT');
   }

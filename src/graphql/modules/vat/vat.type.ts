@@ -23,22 +23,10 @@ export interface CreateVatInput {
   isActive: boolean;
 }
 
-// Output Types
-export interface CreateVatOutput {
-  id: number;
-  name: string;
-  rate: number;
-  description: string;
-  isDefault: boolean;
-  note: string;
-  isActive: boolean;
-  createdAt: string;
-}
-
 export interface VatDetailOutput {
   data: Vat;
 }
 
 // Response Union Types
-export type CreateVatResponse = CreateVatOutput | ErrorResponse;
+export type CreateVatResponse = any | ErrorResponse;
 export type VatDetailResponse = VatDetailOutput | ErrorResponse;
