@@ -1,5 +1,5 @@
-import { gql } from 'apollo-server';
-import { baseTypeDefs } from '../../common/base.schema';
+import { gql } from "apollo-server";
+import { baseTypeDefs } from "../../common/base.schema";
 
 export const typeDefs = gql`
   ${baseTypeDefs}
@@ -134,7 +134,16 @@ export const typeDefs = gql`
     calculateOrderTotal(input: CreateOrderInput!): CreateOrderResponse!
   }
 
+  # Namespaced queries for order (placeholder)
+  type OrderQueries {
+    _placeholder: String
+  }
+
   # Expose order namespace on root types
+  type Query {
+    order: OrderQueries!
+  }
+
   type Mutation {
     order: OrderMutations!
   }
