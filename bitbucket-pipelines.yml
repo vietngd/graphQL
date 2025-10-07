@@ -16,7 +16,7 @@ pipelines:
             - node_modules/**
             - .env.*
             - package.json
-            - dist
+            - dist/**
       - step: &build
           name: Build & Push to Artifact Registry
           services:
