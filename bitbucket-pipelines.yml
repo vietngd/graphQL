@@ -1,56 +1,59 @@
-options:
-  docker: true
-
-definitions:
-  scripts:
-    setCommonEnv: &setCommonEnvScript
-                    export IMAGE_NAME="${ECR_REPO}/${BITBUCKET_REPO_FULL_NAME}" &&
-                    export IMAGE_TAG=$([[ ! -z "${BITBUCKET_TAG}" ]] && echo "${BITBUCKET_TAG}" || echo "${BITBUCKET_BRANCH}-${BITBUCKET_BUILD_NUMBER}") &&
-                    export FULL_IMAGE_NAME="${IMAGE_NAME}:${IMAGE_TAG}" &&
-  steps:
-    - step: &buildDockerStep
-        image: node:22.16-alpine
-        caches:
-          - node
-        script:
-          - apk update && apk add --no-cache aws-cli
-          - export CODEARTIFACT_AUTH_TOKEN=`aws codeartifact get-authorization-token --domain sfc --domain-owner 920373006757 --query authorizationToken --output text`
-          - npm install
-          - *setCommonEnvScript
-          - echo $FULL_IMAGE_NAME
-          - docker build -t $FULL_IMAGE_NAME .
-          - aws ecr get-login-password | docker login --username AWS --password-stdin ${ECR_REPO}
-          - docker push $FULL_IMAGE_NAME
-    - step: &deployStep
-        image: public.ecr.aws/j3f0b8e7/sfc/kubectl-awscli:1.0.0
-        script:
-          - *setCommonEnvScript
-          - aws eks update-kubeconfig --region ap-southeast-1 --name ${CLUSTER_NAME} --kubeconfig ~/.kube/config
-          - kubectl set image deployment/$BITBUCKET_REPO_SLUG $BITBUCKET_REPO_SLUG=${FULL_IMAGE_NAME} -n ${NAMESPACE}
+image: google/cloud-sdk:latest
 
 pipelines:
   branches:
     dev:
-      - step:
-          <<: *buildDockerStep
-          name: Build dev image
-      - step:
-          <<: *deployStep
-          name: Deploy to dev
-          deployment: dev
-    pilot:
-      - step:
-          <<: *buildDockerStep
-          name: Build pilot image
-      - step:
-          <<: *deployStep
-          name: Deploy to pilot
-          deployment: pilot
-    main:
-      - step:
-          <<: *buildDockerStep
-          name: Build prod image
-      - step:
-          <<: *deployStep
-          name: Deploy to prod
-          deployment: prod
+      - step: &buildPackage
+          name: Install dependencies and build
+          image: node:22.11.0-slim
+          caches:
+            - node
+          script:
+            - echo "Installing dependencies..."
+            - yarn install
+            - yarn build
+            - echo '{}' > .next/server/font-manifest.json
+          artifacts:
+            - node_modules/**
+            - .next/**
+            - .env.*
+            - package.json
+      - step: &build
+          name: Build & Push to Artifact Registry
+          services:
+            - docker
+          caches:
+            - docker
+          script:
+            - export DOCKER_BUILDKIT=0
+            - echo $GCLOUD_SERVICE_KEY | base64 --decode > ${HOME}/gcloud-service-key.json
+            - gcloud auth activate-service-account --key-file=${HOME}/gcloud-service-key.json
+            - gcloud config set project $GCP_PROJECT
+            - gcloud auth configure-docker ${REGION}-docker.pkg.dev
+            - docker build -t ${REGION}-docker.pkg.dev/$GCP_PROJECT/eats-hub/${BITBUCKET_REPO_SLUG}:${BITBUCKET_BUILD_NUMBER} .
+            - docker push ${REGION}-docker.pkg.dev/$GCP_PROJECT/eats-hub/${BITBUCKET_REPO_SLUG}:${BITBUCKET_BUILD_NUMBER}
+      - step: &deploy
+          name: Deploy to GKE
+          script:
+            - echo $GCLOUD_SERVICE_KEY | base64 --decode > ${HOME}/gcloud-service-key.json
+            - gcloud auth activate-service-account --key-file=${HOME}/gcloud-service-key.json
+            - gcloud container clusters get-credentials ${CLUSTER} --zone=${ZONE} --project=$GCP_PROJECT
+            - kubectl set image deployment/${BITBUCKET_REPO_SLUG} ${BITBUCKET_REPO_SLUG}=${REGION}-docker.pkg.dev/$GCP_PROJECT/eats-hub/${BITBUCKET_REPO_SLUG}:${BITBUCKET_BUILD_NUMBER} -n eats-hub
+            - kubectl rollout status deployment/${BITBUCKET_REPO_SLUG} -n eats-hub
+
+    master:
+      - step: *buildPackage
+      - step: &buildProd
+          name: Build & Push to Artifact Registry Prod
+          services:
+            - docker
+          caches:
+            - docker
+          script:
+            - export DOCKER_BUILDKIT=0
+            - echo $GCLOUD_SERVICE_KEY_PROD | base64 --decode > ${HOME}/gcloud-service-key.json
+            - gcloud auth activate-service-account --key-file=${HOME}/gcloud-service-key.json
+            - gcloud config set project $GCP_PROJECT_PROD
+            - gcloud auth configure-docker ${REGION_PROD}-docker.pkg.dev
+            - docker build -t ${REGION_PROD}-docker.pkg.dev/$GCP_PROJECT_PROD/gke-eatmode-prod-repo/${BITBUCKET_REPO_SLUG}:${BITBUCKET_BUILD_NUMBER} .
+            - docker push ${REGION_PROD}-docker.pkg.dev/$GCP_PROJECT_PROD/gke-eatmode-prod-repo/${BITBUCKET_REPO_SLUG}:${BITBUCKET_BUILD_NUMBER}
