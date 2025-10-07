@@ -27,3 +27,26 @@ export const createOrder = async (
     handleApiError(error, 'Create order');
   }
 };
+
+export const calculateOrderTotal = async (
+  context: Context,
+  input: CreateOrderInput
+): Promise<CreateOrderOutput | undefined> => {
+  try {
+    const res = await ApiClient({
+      baseURL: env.API_SERVICE_ENDPOINT,
+      url: '/order/app/v1/orders/payment-detail',
+      method: 'post',
+      data: input,
+    });
+
+    logger.info('Order total calculated:', res.data);
+
+    return {
+      __typename: 'CalculateOrderTotalOutput',
+      ...res.data.data,
+    } as CreateOrderOutput;
+  } catch (error: any) {
+    handleApiError(error, 'Calculate order total');
+  }
+};

@@ -131,6 +131,7 @@ export const typeDefs = gql`
   # Namespaced mutations for order
   type OrderMutations {
     createOrder(input: CreateOrderInput!): CreateOrderResponse!
+    calculateOrderTotal(input: CreateOrderInput!): CreateOrderResponse!
   }
 
   # Expose order namespace on root types
