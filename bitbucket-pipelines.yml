@@ -12,7 +12,6 @@ pipelines:
             - echo "Installing dependencies..."
             - yarn install
             - yarn build
-            - echo '{}' > .next/server/font-manifest.json
           artifacts:
             - node_modules/**
             - .next/**
