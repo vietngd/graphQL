@@ -4,6 +4,6 @@ WORKDIR /app
 # COPY .next ./.next
 COPY node_modules ./node_modules
 COPY package.json .
-COPY dist .
+COPY dist ./dist
 EXPOSE 3000
 CMD ["sh", "-c", "yarn start"]
