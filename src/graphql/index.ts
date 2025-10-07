@@ -2,7 +2,7 @@ import { authResolvers, authTypeDefs } from './modules/auth';
 import { mergeTypeDefs, mergeResolvers } from '@graphql-tools/merge';
 import { tenantTypeDefs, tenantResolvers } from './modules/tenant';
 import { uploadTypeDefs, uploadResolvers } from './modules/upload';
-// import { orderTypeDefs, orderResolvers } from './modules/order';
+import { orderTypeDefs, orderResolvers } from './modules/order';
 import {
   typeDefs as vatTypeDefs,
   resolvers as vatResolvers,
@@ -12,13 +12,13 @@ export const typeDefs = mergeTypeDefs([
   authTypeDefs,
   tenantTypeDefs,
   uploadTypeDefs,
-  // orderTypeDefs,
+  orderTypeDefs,
   vatTypeDefs,
 ]);
 export const resolvers = mergeResolvers([
   authResolvers,
   tenantResolvers,
   uploadResolvers,
-  // orderResolvers,
+  orderResolvers,
   vatResolvers,
 ]);
