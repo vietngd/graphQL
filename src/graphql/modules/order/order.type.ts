@@ -1,15 +1,6 @@
 import { ErrorResponse } from '../../common/base.type';
 
-// Order Status Enum
-export enum OrderStatus {
-  PENDING = 'PENDING',
-  CONFIRMED = 'CONFIRMED',
-  PROCESSING = 'PROCESSING',
-  SHIPPED = 'SHIPPED',
-  DELIVERED = 'DELIVERED',
-  CANCELLED = 'CANCELLED',
-  REFUNDED = 'REFUNDED',
-}
+
 
 // Business Type Enum
 export enum TypeBusiness {
@@ -91,7 +82,6 @@ export interface CreateOrderInput {
 export interface CreateOrderOutput {
   id: number;
   orderNumber: string;
-  status: OrderStatus;
   totalAmount: number;
   createdAt: string;
 }

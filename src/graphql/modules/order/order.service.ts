@@ -3,7 +3,7 @@ import ApiClient from '@/utils/apiClient';
 import { Context } from '@/graphql/common/base.type';
 import { env } from '@/config/env';
 import { handleApiError } from '@/utils/errors';
-import { CreateOrderInput, CreateOrderOutput, OrderStatus } from './order.type';
+import { CreateOrderInput, CreateOrderOutput } from './order.type';
 
 export const createOrder = async (
   context: Context,

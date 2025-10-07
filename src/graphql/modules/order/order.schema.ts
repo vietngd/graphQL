@@ -4,16 +4,7 @@ import { baseTypeDefs } from "../../common/base.schema";
 export const typeDefs = gql`
   ${baseTypeDefs}
 
-  # Order Status Enum
-  enum OrderStatus {
-    PENDING
-    CONFIRMED
-    PROCESSING
-    SHIPPED
-    DELIVERED
-    CANCELLED
-    REFUNDED
-  }
+ 
 
   # Business Type Enum
   enum TypeBusiness {
@@ -120,7 +111,6 @@ export const typeDefs = gql`
   type CreateOrderOutput {
     id: Int
     orderNumber: String
-    status: OrderStatus
     totalAmount: Float
     createdAt: String
   }
