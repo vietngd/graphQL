@@ -16,7 +16,7 @@ const envSchema = z.object({
     .default("https://swagger-dev.nonprod.authenticeducationhub.net"),
   API_SERVICE_ENDPOINT: z
     .string()
-    .default("https://swagger-dev.nonprod.authenticeducationhub.net"),
+    .default("https://dev-api-eh.authenticeducationhub.net/"),
   BODY_PARSER_LIMIT: z.string().default("10mb"),
 });
 
