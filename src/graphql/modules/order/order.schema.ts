@@ -70,7 +70,7 @@ export const typeDefs = gql`
     longitude: Float!
   }
 
-input AdditionalItemsInput {
+  input AdditionalItemsInput {
      additionalId: Int!
      quantity: Int!
      additionalType: String!
@@ -95,6 +95,9 @@ input AdditionalItemsInput {
   input PaymentInfoInput {
     partnerCode: String!
     paymentMethod: String!
+    cardTokenId: Int
+    cardName: String
+    cardNumber: String
   }
 
   input CreateOrderInput {

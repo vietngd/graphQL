@@ -61,6 +61,9 @@ export interface OrderDetails {
 export interface PaymentInfo {
   partnerCode: string;
   paymentMethod: string;
+  cardTokenId: number;
+  cardName: string;
+  cardNumber: string;
 }
 
 // Input Types
