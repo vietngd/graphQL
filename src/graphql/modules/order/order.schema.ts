@@ -35,25 +35,28 @@ export const typeDefs = gql`
     address: String!
     addressLine: String!
     gate: String!
-    noteAddress: String!
-    type: String!
-    distanceText: String!
-    distanceValue: Int!
     latitude: Float!
     longitude: Float!
   }
 
-  # Tips Type
-  type Tips {
-    destination: String!
-    amount: Float!
+  # Food Item Type
+  type FoodItem {
+    restaurantFoodId: Int!
+    quantity: Int!
+    additionalItems: [String!]!
+  }
+
+  # Order Details Type
+  type OrderDetails {
+    typeBusiness: TypeBusiness!
+    restaurantId: Int!
+    brandId: Int!
+    restaurantName: String!
+    foodItems: [FoodItem!]!
   }
 
   # Payment Info Type
   type PaymentInfo {
-    cardTokenId: Int!
-    cardName: String!
-    cardNumber: String!
     partnerCode: String!
     paymentMethod: String!
   }
@@ -63,48 +66,46 @@ export const typeDefs = gql`
     address: String!
     addressLine: String!
     gate: String!
-    noteAddress: String!
-    type: String!
-    distanceText: String!
-    distanceValue: Int!
     latitude: Float!
     longitude: Float!
   }
 
-  input TipsInput {
-    destination: String!
-    amount: Float!
+  input FoodItemInput {
+    restaurantFoodId: Int!
+    quantity: Int!
+    additionalItems: [String!]!
+  }
+
+  input OrderDetailsInput {
+    typeBusiness: TypeBusiness!
+    restaurantId: Int!
+    brandId: Int!
+    restaurantName: String!
+    foodItems: [FoodItemInput!]!
   }
 
   input PaymentInfoInput {
-    cardTokenId: Int!
-    cardName: String!
-    cardNumber: String!
     partnerCode: String!
     paymentMethod: String!
   }
 
   input CreateOrderInput {
-    restaurantId: Int!
-    brandId: Int!
-    typeBusiness: TypeBusiness!
-    restaurantName: String!
     type: OrderType!
     fullName: String!
     phoneNumber: String!
-    address: String!
     addressInfo: AddressInfoInput!
     deliveryMethod: String!
     deliveryType: String!
-    shippingFee: Float!
-    peakSurcharge: Float!
-    paymentMethod: PaymentMethod!
-    paymentTransactionType: String!
-    note: String!
     hasOrderTaker: Boolean!
     enableVatExport: Boolean!
-    tips: [TipsInput!]!
     paymentInfo: PaymentInfoInput!
+    restaurantId: Int!
+    restaurantName: String!
+    brandId: Int!
+    typeBusiness: TypeBusiness!
+    order: OrderDetailsInput!
+    shippingFee: Float!
+    peakSurcharge: Float!
   }
 
   # Output Types

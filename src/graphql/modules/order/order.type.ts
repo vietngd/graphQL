@@ -31,51 +31,50 @@ export interface AddressInfo {
   address: string;
   addressLine: string;
   gate: string;
-  noteAddress: string;
-  type: string;
-  distanceText: string;
-  distanceValue: number;
   latitude: number;
   longitude: number;
 }
 
-// Tips Interface
-export interface Tips {
-  destination: string;
-  amount: number;
+// Food Item Interface
+export interface FoodItem {
+  restaurantFoodId: number;
+  quantity: number;
+  additionalItems: any[];
+}
+
+// Order Details Interface
+export interface OrderDetails {
+  typeBusiness: TypeBusiness;
+  restaurantId: number;
+  brandId: number;
+  restaurantName: string;
+  foodItems: FoodItem[];
 }
 
 // Payment Info Interface
 export interface PaymentInfo {
-  cardTokenId: number;
-  cardName: string;
-  cardNumber: string;
   partnerCode: string;
   paymentMethod: string;
 }
 
 // Input Types
 export interface CreateOrderInput {
-  restaurantId: number;
-  brandId: number;
-  typeBusiness: TypeBusiness;
-  restaurantName: string;
   type: OrderType;
   fullName: string;
   phoneNumber: string;
-  address: string;
   addressInfo: AddressInfo;
   deliveryMethod: string;
   deliveryType: string;
-  shippingFee: number;
-  peakSurcharge: number;
-  paymentMethod: PaymentMethod;
-  paymentTransactionType: string;
-  note: string;
   hasOrderTaker: boolean;
   enableVatExport: boolean;
-  tips: Tips[];
   paymentInfo: PaymentInfo;
+  restaurantId: number;
+  restaurantName: string;
+  brandId: number;
+  typeBusiness: TypeBusiness;
+  order: OrderDetails;
+  shippingFee: number;
+  peakSurcharge: number;
 }
 
 // Output Types
