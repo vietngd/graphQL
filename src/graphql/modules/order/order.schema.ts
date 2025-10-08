@@ -117,9 +117,6 @@ input AdditionalItemsInput {
   # Output Types
   type CreateOrderOutput {
     id: Int
-    orderNumber: String
-    totalAmount: Float
-    createdAt: String
   }
 
   # Response Union Types

@@ -84,9 +84,6 @@ export interface CreateOrderInput {
 // Output Types
 export interface CreateOrderOutput {
   id: number;
-  orderNumber: string;
-  totalAmount: number;
-  createdAt: string;
 }
 
 // Response Union Types

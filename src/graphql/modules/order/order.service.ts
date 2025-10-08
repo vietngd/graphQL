@@ -21,7 +21,7 @@ export const createOrder = async (
 
     return {
       __typename: 'CreateOrderOutput',
-      ...res.data.data,
+      id: res.data.data,
     } as CreateOrderOutput;
   } catch (error: any) {
     handleApiError(error, 'Create order');
@@ -43,8 +43,8 @@ export const calculateOrderTotal = async (
     logger.info('Order total calculated:', res.data);
 
     return {
-      __typename: 'CalculateOrderTotalOutput',
-      ...res.data.data,
+      __typename: 'CreateOrderOutput',
+      id: res.data.data,
     } as CreateOrderOutput;
   } catch (error: any) {
     handleApiError(error, 'Calculate order total');
