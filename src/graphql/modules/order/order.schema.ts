@@ -32,91 +32,91 @@ export const typeDefs = gql`
 
   # Address Info Type
   type AddressInfo {
-    address: String!
-    addressLine: String!
-    gate: String!
-    latitude: Float!
-    longitude: Float!
+    address: String
+    addressLine: String
+    gate: String
+    latitude: Float
+    longitude: Float
   }
 
   # Food Item Type
   type FoodItem {
-    restaurantFoodId: Int!
-    quantity: Int!
-    additionalItems: [String!]!
+    restaurantFoodId: Int
+    quantity: Int
+    additionalItems: [String]
   }
 
   # Order Details Type
   type OrderDetails {
-    typeBusiness: TypeBusiness!
-    restaurantId: Int!
-    brandId: Int!
-    restaurantName: String!
-    foodItems: [FoodItem!]!
+    typeBusiness: TypeBusiness
+    restaurantId: Int
+    brandId: Int
+    restaurantName: String
+    foodItems: [FoodItem]
   }
 
   # Payment Info Type
   type PaymentInfo {
-    partnerCode: String!
-    paymentMethod: String!
+    partnerCode: String
+    paymentMethod: String
   }
 
   # Input Types
   input AddressInfoInput {
-    address: String!
-    addressLine: String!
-    gate: String!
-    latitude: Float!
-    longitude: Float!
+    address: String
+    addressLine: String
+    gate: String
+    latitude: Float
+    longitude: Float
   }
 
   input AdditionalItemsInput {
-     additionalId: Int!
-     quantity: Int!
-     additionalType: String!
-     note: String!
+     additionalId: Int
+     quantity: Int
+     additionalType: String
+     note: String
 }
 
   input FoodItemInput {
-    restaurantFoodId: Int!
-    quantity: Int!
+    restaurantFoodId: Int
+    quantity: Int
     note: String
-    additionalItems: [AdditionalItemsInput!]!
+    additionalItems: [AdditionalItemsInput]
   }
 
   input OrderDetailsInput {
-    typeBusiness: TypeBusiness!
-    restaurantId: Int!
-    brandId: Int!
-    restaurantName: String!
-    foodItems: [FoodItemInput!]!
+    typeBusiness: TypeBusiness
+    restaurantId: Int
+    brandId: Int
+    restaurantName: String
+    foodItems: [FoodItemInput]
   }
 
   input PaymentInfoInput {
-    partnerCode: String!
-    paymentMethod: String!
+    partnerCode: String
+    paymentMethod: String
     cardTokenId: Int
     cardName: String
     cardNumber: String
   }
 
   input CreateOrderInput {
-    type: OrderType!
-    fullName: String!
-    phoneNumber: String!
-    addressInfo: AddressInfoInput!
-    deliveryMethod: String!
-    deliveryType: String!
-    hasOrderTaker: Boolean!
-    enableVatExport: Boolean!
-    paymentInfo: PaymentInfoInput!
-    restaurantId: Int!
-    restaurantName: String!
-    brandId: Int!
-    typeBusiness: TypeBusiness!
-    order: OrderDetailsInput!
-    shippingFee: Float!
-    peakSurcharge: Float!
+    type: OrderType
+    fullName: String
+    phoneNumber: String
+    addressInfo: AddressInfoInput
+    deliveryMethod: String
+    deliveryType: String
+    hasOrderTaker: Boolean
+    enableVatExport: Boolean
+    paymentInfo: PaymentInfoInput
+    restaurantId: Int
+    restaurantName: String
+    brandId: Int
+    typeBusiness: TypeBusiness
+    order: OrderDetailsInput
+    shippingFee: Float
+    peakSurcharge: Float
   }
 
   # Output Types
@@ -125,19 +125,19 @@ export const typeDefs = gql`
   }
 
   type CalculateOrderTotalOutput {
-    restaurantId: Int!
-    typeBusiness: String!
-    totalOrderAmount: Float!
-    discount: Float!
-    amountAfterDiscount: Float!
-    vat: Float!
-    usedEatsModePoints: Float!
-    shippingFee: Float!
-    peakSurcharge: Float!
-    deliveryDistance: String!
-    totalAmountToPay: Float!
-    totalPaymentToRestaurant: Float!
-    totalVirtualRestaurantPayout: Float!
+    restaurantId: Int
+    typeBusiness: String
+    totalOrderAmount: Float
+    discount: Float
+    amountAfterDiscount: Float
+    vat: Float
+    usedEatsModePoints: Float
+    shippingFee: Float
+    peakSurcharge: Float
+    deliveryDistance: String
+    totalAmountToPay: Float
+    totalPaymentToRestaurant: Float
+    totalVirtualRestaurantPayout: Float
   }
 
   # Response Union Types
