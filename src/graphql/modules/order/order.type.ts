@@ -33,6 +33,10 @@ export interface AddressInfo {
   gate: string;
   latitude: number;
   longitude: number;
+  noteAddress: string;
+  type: string;
+  distanceText: string;
+  distanceValue: number;
 }
 export interface AdditionalItems {
   additionalId: number;

@@ -68,6 +68,10 @@ export const typeDefs = gql`
     gate: String
     latitude: Float
     longitude: Float
+    noteAddress: String
+    type: String
+    distanceText: String
+    distanceValue: Float
   }
 
   input AdditionalItemsInput {
