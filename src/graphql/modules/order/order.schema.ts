@@ -74,11 +74,13 @@ input AdditionalItemsInput {
      additionalId: Int!
      quantity: Int!
      additionalType: String!
+     note: String!
 }
 
   input FoodItemInput {
     restaurantFoodId: Int!
     quantity: Int!
+    note: String
     additionalItems: [AdditionalItemsInput!]!
   }
 

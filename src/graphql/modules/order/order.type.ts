@@ -38,11 +38,13 @@ export interface AdditionalItems {
   additionalId: number;
   quantity: number;
   additionalType: string;
+  note: string;
 }
 // Food Item Interface
 export interface FoodItem {
   restaurantFoodId: number;
   quantity: number;
+  note: string;
   additionalItems: AdditionalItems[];
 }
 
