@@ -3,7 +3,7 @@ import ApiClient from '@/utils/apiClient';
 import { Context } from '@/graphql/common/base.type';
 import { env } from '@/config/env';
 import { handleApiError } from '@/utils/errors';
-import { CalculateOrderTotalOutput, CreateOrderInput, CreateOrderOutput } from './order.type';
+import { CalculateOrderTotalOutput, CreateOrderInput, CreateOrderOutput, GetSuggestionFoodInput, SuggestionFood } from './order.type';
 
 export const createOrder = async (
   context: Context,
@@ -48,5 +48,25 @@ export const calculateOrderTotal = async (
     } as CalculateOrderTotalOutput;
   } catch (error: any) {
     handleApiError(error, 'Calculate order total');
+  }
+};
+
+export const getSuggestionFood = async (
+  context: Context,
+  input: GetSuggestionFoodInput
+): Promise<SuggestionFood[] | undefined> => {
+  try {
+    const res = await ApiClient({
+      baseURL: env.API_SERVICE_ENDPOINT,
+      url: `/restaurant/v1/app/restaurant/food/${input.id}/suggestion-foods`,
+      method: 'get',
+    });
+
+    logger.info('Suggestion foods retrieved:', res.data);
+
+    // Return the array directly without __typename since it's not a union type
+    return res.data.data as SuggestionFood[];
+  } catch (error: any) {
+    handleApiError(error, 'Get suggestion food');
   }
 };

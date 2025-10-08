@@ -123,6 +123,10 @@ export const typeDefs = gql`
     peakSurcharge: Float
   }
 
+  input GetSuggestionFoodInput {
+    id: Int!
+  }
+
   # Output Types
   type CreateOrderOutput {
     id: Int
@@ -144,18 +148,32 @@ export const typeDefs = gql`
     totalVirtualRestaurantPayout: Float
   }
 
+  # Suggestion Food Type
+  type SuggestionFood {
+    id: Int
+    restaurantFoodId: Int
+    restaurantId: Int
+    name: String
+    code: String
+    englishName: String
+    imageUrl: [String]
+    priceBeforeTax: Float
+    vat: Float
+    soldQuantity: Int
+  }
+
   # Response Union Types
   union CreateOrderResponse = CreateOrderOutput | ErrorResponse
-union CalculateOrderTotalResponse = CalculateOrderTotalOutput | ErrorResponse
+  union CalculateOrderTotalResponse = CalculateOrderTotalOutput | ErrorResponse
   # Namespaced mutations for order
   type OrderMutations {
     createOrder(input: CreateOrderInput!): CreateOrderResponse!
     calculateOrderTotal(input: CreateOrderInput!): CalculateOrderTotalResponse!
   }
 
-  # Namespaced queries for order (placeholder)
+  # Namespaced queries for order
   type OrderQueries {
-    _placeholder: String
+    getSuggestionFood(input: GetSuggestionFoodInput!): [SuggestionFood]!
   }
 
   # Expose order namespace on root types

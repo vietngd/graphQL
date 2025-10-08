@@ -1,7 +1,7 @@
 import { Context } from "@/graphql/common/base.type";
 import { logger } from "@/config/logger";
-import { createOrder, calculateOrderTotal } from "./order.service";
-import { CreateOrderInput } from "./order.type";
+import { createOrder, calculateOrderTotal, getSuggestionFood } from "./order.service";
+import { CreateOrderInput, GetSuggestionFoodInput } from "./order.type";
 
 export const resolvers = {
   Query: {
@@ -13,7 +13,21 @@ export const resolvers = {
   },
 
   OrderQueries: {
-    _placeholder: () => null,
+    getSuggestionFood: async (
+      _: any,
+      { input }: { input: GetSuggestionFoodInput },
+      context: Context
+    ) => {
+      try {
+        logger.info("Order.Query.getSuggestionFood: requested", input);
+        const result = await getSuggestionFood(context, input);
+        logger.info("Order.Query.getSuggestionFood: success");
+        return result;
+      } catch (error: any) {
+        logger.error(`Order.Query.getSuggestionFood: error: ${error.message}`);
+        throw error;
+      }
+    },
   },
 
   OrderMutations: {

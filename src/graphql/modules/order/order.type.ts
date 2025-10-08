@@ -111,5 +111,23 @@ export interface CalculateOrderTotalOutput {
   totalVirtualRestaurantPayout: number;
 }
 
+// Suggestion Food Types
+export interface SuggestionFood {
+  id: number;
+  restaurantFoodId: number;
+  restaurantId: number;
+  name: string;
+  code: string;
+  englishName: string | null;
+  imageUrl: string[];
+  priceBeforeTax: number;
+  vat: number;
+  soldQuantity: number | null;
+}
+
+export interface GetSuggestionFoodInput {
+  id: number;
+}
+
 // Response Union Types
 export type CreateOrderResponse = CreateOrderOutput | ErrorResponse;
