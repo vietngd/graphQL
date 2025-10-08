@@ -70,10 +70,16 @@ export const typeDefs = gql`
     longitude: Float!
   }
 
+input AdditionalItemsInput {
+     additionalId: Int!
+     quantity: Int!
+     additionalType: String!
+}
+
   input FoodItemInput {
     restaurantFoodId: Int!
     quantity: Int!
-    additionalItems: [String!]!
+    additionalItems: [AdditionalItemsInput!]!
   }
 
   input OrderDetailsInput {

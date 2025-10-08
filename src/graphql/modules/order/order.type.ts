@@ -34,12 +34,16 @@ export interface AddressInfo {
   latitude: number;
   longitude: number;
 }
-
+export interface AdditionalItems {
+  additionalId: number;
+  quantity: number;
+  additionalType: string;
+}
 // Food Item Interface
 export interface FoodItem {
   restaurantFoodId: number;
   quantity: number;
-  additionalItems: any[];
+  additionalItems: AdditionalItems[];
 }
 
 // Order Details Interface
