@@ -3,7 +3,7 @@ import ApiClient from '@/utils/apiClient';
 import { Context } from '@/graphql/common/base.type';
 import { env } from '@/config/env';
 import { handleApiError } from '@/utils/errors';
-import { CreateOrderInput, CreateOrderOutput } from './order.type';
+import { CalculateOrderTotalOutput, CreateOrderInput, CreateOrderOutput } from './order.type';
 
 export const createOrder = async (
   context: Context,
@@ -31,7 +31,7 @@ export const createOrder = async (
 export const calculateOrderTotal = async (
   context: Context,
   input: CreateOrderInput
-): Promise<CreateOrderOutput | undefined> => {
+): Promise<CalculateOrderTotalOutput | undefined> => {
   try {
     const res = await ApiClient({
       baseURL: env.API_SERVICE_ENDPOINT,
@@ -43,9 +43,9 @@ export const calculateOrderTotal = async (
     logger.info('Order total calculated:', res.data);
 
     return {
-      __typename: 'CreateOrderOutput',
-      id: res.data.data,
-    } as CreateOrderOutput;
+      __typename: 'CalculateOrderTotalOutput',
+      ...res.data.data,
+    } as CalculateOrderTotalOutput;
   } catch (error: any) {
     handleApiError(error, 'Calculate order total');
   }

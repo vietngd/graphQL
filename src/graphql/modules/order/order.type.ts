@@ -86,5 +86,21 @@ export interface CreateOrderOutput {
   id: number;
 }
 
+export interface CalculateOrderTotalOutput {
+  restaurantId: number;
+  typeBusiness: string;
+  totalOrderAmount: number;
+  discount: number;
+  amountAfterDiscount: number;
+  vat: number;
+  usedEatsModePoints: number;
+  shippingFee: number;
+  peakSurcharge: number;
+  deliveryDistance: string;
+  totalAmountToPay: number;
+  totalPaymentToRestaurant: number;
+  totalVirtualRestaurantPayout: number;
+}
+
 // Response Union Types
 export type CreateOrderResponse = CreateOrderOutput | ErrorResponse;

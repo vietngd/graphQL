@@ -119,13 +119,29 @@ input AdditionalItemsInput {
     id: Int
   }
 
+  type CalculateOrderTotalOutput {
+    restaurantId: Int!
+    typeBusiness: String!
+    totalOrderAmount: Float!
+    discount: Float!
+    amountAfterDiscount: Float!
+    vat: Float!
+    usedEatsModePoints: Float!
+    shippingFee: Float!
+    peakSurcharge: Float!
+    deliveryDistance: String!
+    totalAmountToPay: Float!
+    totalPaymentToRestaurant: Float!
+    totalVirtualRestaurantPayout: Float!
+  }
+
   # Response Union Types
   union CreateOrderResponse = CreateOrderOutput | ErrorResponse
-
+union CalculateOrderTotalResponse = CalculateOrderTotalOutput | ErrorResponse
   # Namespaced mutations for order
   type OrderMutations {
     createOrder(input: CreateOrderInput!): CreateOrderResponse!
-    calculateOrderTotal(input: CreateOrderInput!): CreateOrderResponse!
+    calculateOrderTotal(input: CreateOrderInput!): CalculateOrderTotalResponse!
   }
 
   # Namespaced queries for order (placeholder)
