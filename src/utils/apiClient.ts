@@ -2,11 +2,9 @@ import axios, {
   // AxiosInstance,
   // AxiosRequestConfig,
   AxiosResponse,
-  // AxiosError,
 } from "axios";
 import { env } from "@/config/env";
 import { getAuthorizationHeader } from "@/utils/contextStore";
-// import { logger } from "@/config/logger";
 
 interface RequestProps {
   method: "get" | "post" | "put" | "patch" | "delete";

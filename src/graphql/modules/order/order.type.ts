@@ -10,7 +10,7 @@ export enum TypeBusiness {
   USER = 'USER',
 }
 
-// Order Type Enum
+// Order Type Enum 
 export enum OrderType {
   IMMEDIATE_DELIVERY = 'IMMEDIATE_DELIVERY',
   CONSOLIDATION = 'CONSOLIDATION',
